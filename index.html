@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Painel Restaurante PRO TV</title>
+
+<style>
+body {
+  margin: 0;
+  display: flex;
+  height: 100vh;
+  background: #1a1a1a;
+  color: white;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* SLIDES */
+.painel-slides {
+  width: 75%;
+  position: relative;
+}
+
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+.slide.ativo {
+  opacity: 1;
+}
+
+img, video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* LATERAL CARDÁPIO */
+.painel-info {
+  width: 25%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 0;
+  background: #222;
+}
+
+.hora { font-size: 50px; padding: 15px; color: #ffcc00; font-weight: bold; }
+.data { font-size: 16px; color: #ddd; margin-bottom: 10px; }
+.clima { font-size: 15px; margin: 10px; color: #ffcc00; }
+
+.box {
+  width: 90%;
+  text-align: center;
+  border-top: 2px solid #444;
+  padding-top: 15px;
+  margin-bottom: 10px;
+}
+
+.titulo { color: #ffcc00; font-weight: bold; font-size: 18px; margin-bottom: 8px; }
+.prato { font-size: 15px; line-height: 1.5; color: #eee; }
+.preco { color: #ffcc00; font-weight: bold; }
+
+/* RODAPÉ */
+.marquee {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  display: flex;
+  background: #111;
+  border-top: 3px solid #ffcc00;
+}
+
+.tag {
+  padding: 10px 20px;
+  font-weight: bold;
+  color: black;
+}
+
+.noticia {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.noticia span {
+  display: inline-block;
+  padding-left: 100%;
+  animation: marquee 50s linear infinite;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+
+.promocao { background: #ffcc00; }
+.horario { background: #ff6600; color: white !important; }
+.cardapio { background: #cc0000; color: white !important; }
+.eventos { background: #9900cc; color: white !important; }
+.delivery { background: #009933; color: white !important; }
+
+</style>
+</head>
+
+<body>
+
+<!-- SLIDES COM FOTOS DO RESTAURANTE -->
+<div class="painel-slides">
+
+  <div class="slide ativo">
+    <img src="https://images.unsplash.com/photo-1588072432836-e10032774350">
+  </div>
+
+  <div class="slide">
+    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c">
+  </div>
+
+  <div class="slide">
+    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38">
+  </div>
+
+  <div class="slide">
+    <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe">
+  </div>
+
+  <div class="slide">
+    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0">
+  </div>
+
+  <div class="slide">
+    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5">
+  </div>
+
+</div>
+
+<!-- LADO DIREITO: CARDÁPIO E INFO -->
+<div class="painel-info">
+
+  <div>
+    <div class="hora" id="hora"></div>
+    <div class="data" id="data"></div>
+    <div class="clima" id="clima">Carregando clima...</div>
+  </div>
+
+  <div class="box">
+    <div class="titulo">🍽️ PRATO DO DIA</div>
+    <div class="prato" id="pratoDia">Arroz branco, feijão tropeiro, frango assado e salada<br><span class="preco">R$ 22,90</span></div>
+  </div>
+
+  <div class="box">
+    <div class="titulo">🥩 CARNES</div>
+    <div class="prato">Picanha completa - R$ 45,00<br>Costela assada - R$ 38,00<br>Filé mignon - R$ 52,00</div>
+  </div>
+
+  <div class="box">
+    <div class="titulo">🍝 MASSAS</div>
+    <div class="prato">Macarrão ao molho - R$ 18,00<br>Lasanha - R$ 25,00<br>Strogonoff - R$ 28,00</div>
+  </div>
+
+  <div class="box">
+    <div class="titulo">🥤 BEBIDAS</div>
+    <div class="prato">Suco natural - R$ 6,00<br>Refrigerante - R$ 5,00<br>Água - R$ 3,00</div>
+  </div>
+
+  <div class="box">
+    <div class="titulo">⏰ HORÁRIO</div>
+    <div class="prato">Seg a Sex: 11h às 15h<br>Sáb/Dom: 11h às 16h</div>
+  </div>
+
+</div>
+
+<!-- RODAPÉ -->
+<div class="marquee">
+  <div class="tag" id="categoria">PROMOÇÃO</div>
+  <div class="noticia">
+    <span id="noticias">Carregando...</span>
+  </div>
+</div>
+
+<script>
+
+// RELÓGIO
+function atualizarHora(){
+  let d = new Date();
+  document.getElementById("hora").innerText = d.toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'});
+  document.getElementById("data").innerText = d.toLocaleDateString('pt-BR', {weekday:'long', day:'2-digit', month:'long'});
+}
+setInterval(atualizarHora,1000);
+atualizarHora();
+
+
+// CLIMA DE MANAUS
+async function carregarClima(){
+  const apiKey = "47a6dfdfc0d5a23e6d498e136e95d7ab";
+
+  try{
+    const resposta = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=Manaus,BR&appid=${apiKey}&units=metric&lang=pt_br`);
+    const dados = await resposta.json();
+
+    document.getElementById("clima").innerText =
+      `🌡️ ${Math.round(dados.main.temp)}°C - ${dados.weather[0].description}`;
+
+  }catch{
+    document.getElementById("clima").innerText = "⚠️ Clima indisponível";
+  }
+}
+carregarClima();
+setInterval(carregarClima,600000);
+
+
+// SLIDES AUTOMÁTICOS
+let slides = document.querySelectorAll('.slide');
+let index = 0;
+
+let tempos = [
+  5000,
+  5000,
+  5000,
+  5000,
+  8000,
+  6000
+];
+
+function rodarSlides(){
+  let atual = slides[index];
+  atual.classList.remove('ativo');
+
+  index = (index + 1) % slides.length;
+
+  let proximo = slides[index];
+  proximo.classList.add('ativo');
+
+  setTimeout(rodarSlides, tempos[index]);
+}
+
+setTimeout(rodarSlides, tempos[index]);
+
+
+// AVISOS ROLANDO NO RODAPÉ
+let categoriaIndex=0;
+
+function carregarNoticias(){
+  let categorias=["PROMOÇÃO","HORÁRIO","CARDÁPIO","EVENTOS","DELIVERY"];
+  let cores=["promocao","horario","cardapio","eventos","delivery"];
+
+  let avisos = "✅ Todos os pratos com arroz e feijão incluso • 📲 Peça pelo Ifood: (92) 99999-8888 • 🎉 Aos sábados música ao vivo • 🍔 Combo completo por R$ 35,00 • 🚀 Entrega rápida em toda Manaus • 🥗 Opções vegetarianas disponíveis • ";
+
+  document.getElementById("noticias").innerText = avisos;
+
+  let tag = document.getElementById("categoria");
+  tag.innerText = categorias[categoriaIndex];
+  tag.className = "tag " + cores[categoriaIndex];
+
+  categoriaIndex = (categoriaIndex + 1) % categorias.length;
+}
+
+carregarNoticias();
+setInterval(carregarNoticias,12000);
+
+</script>
+
+</body>
+</html>

@@ -1,5 +1,18 @@
-body {
+
+/* CONFIGURAÇÃO GERAL */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
   margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
   display: flex;
   height: 100vh;
   background: #1a1a1a;
@@ -7,10 +20,22 @@ body {
   font-family: 'Segoe UI', sans-serif;
 }
 
+/* ESCONDER BARRAS DE ROLAGEM */
+::-webkit-scrollbar {
+  display: none;
+}
+
+html, body, .painel-info {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
 /* SLIDES */
 .painel-slides {
   width: 75%;
+  height: 100vh;
   position: relative;
+  overflow: hidden;
 }
 
 .slide {
@@ -34,45 +59,86 @@ img, video {
 /* LATERAL CARDÁPIO */
 .painel-info {
   width: 25%;
+  height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
   padding: 10px 0;
   background: #222;
+  overflow-y: auto;
+  overflow-x: hidden;
 }
 
-.hora { font-size: 50px; padding: 15px; color: #ffcc00; font-weight: bold; }
-.data { font-size: 16px; color: #ddd; margin-bottom: 10px; }
-.clima { font-size: 15px; margin: 10px; color: #ffcc00; }
+.hora {
+  font-size: 50px;
+  padding: 15px;
+  color: #ffcc00;
+  font-weight: bold;
+}
 
+.data {
+  font-size: 16px;
+  color: #ddd;
+  margin-bottom: 10px;
+}
+
+.clima {
+  font-size: 15px;
+  margin: 10px;
+  color: #ffcc00;
+}
+
+/* CENTRALIZAR CONTEÚDO DAS OFERTAS */
 .box {
   width: 90%;
-  text-align: left;
+  text-align: center;
   border-top: 2px solid #444;
-  padding-top: 5px;
-  margin-bottom: 5px;
+  padding-top: 8px;
+  margin: 0 auto 10px auto;
 }
 
-.titulo,.prat {
-    text-align: center;
+.titulo, .prato {
+  text-align: center;
 }
 
-.titulo { color: #ffcc00; font-weight: bold; font-size: 18px; margin-bottom: 8px; }
-.prato { font-size: 15px; line-height: 1.5; color: #eee; }
+.titulo {
+  color: #ffcc00;
+  font-weight: bold;
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.prato {
+  font-size: 15px;
+  line-height: 1.5;
+  color: #eee;
+}
+
 .item {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  width: 100%;
   padding: 2px 0;
 }
-.preco { color: #ffcc00; font-weight: bold; }
+
+.preco {
+  color: #ffcc00;
+  font-weight: bold;
+  text-align: right;
+  min-width: 85px;
+}
+
 /* RODAPÉ */
 .marquee {
   position: fixed;
   bottom: 0;
+  left: 0;
   width: 100%;
   display: flex;
   background: #111;
   border-top: 3px solid #ffcc00;
+  z-index: 100;
 }
 
 .tag {
@@ -99,9 +165,23 @@ img, video {
   100% { transform: translateX(-100%); }
 }
 
-.promocao { background: #ffcc00; }
-.horario { background: #ff6600; color: white !important; }
-.cardapio { background: #cc0000; color: white !important; }
-.eventos { background: #9900cc; color: white !important; }
-.delivery { background: #009933; color: white !important; }
+/* CORES DAS CATEGORIAS */
+.natal {
+  background: #ffcc00;
+}
+
+.sorteio {
+  background: #ff6600;
+  color: white !important;
+}
+
+.promocao {
+  background: #cc0000;
+  color: white !important;
+}
+
+.agradecimento {
+  background: #9900cc;
+  color: white !important;
+}
 

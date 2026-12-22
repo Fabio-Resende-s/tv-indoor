@@ -61,10 +61,10 @@ setTimeout(rodarSlides, tempos[index]);
 let categoriaIndex=0;
 
 function carregarNoticias(){
-  let categorias=["PROMOÇÃO","HORÁRIO","CARDÁPIO","EVENTOS","DELIVERY"];
-  let cores=["promocao","horario","cardapio","eventos","delivery"];
+  let categorias=["NATAL","SORTEIO","PROMOÇÃO","AGRADECIMENTO"];
+  let cores=[ "natal","sorteio","promocao","agradecimento"];
 
-  let avisos = "✅ Acompanhamentos Arroz, Feijão, Farofa, Salada, Macarrão • 📲 Peça pelo disk entrega: (92) 99991-2802 • 🎉 Em breve música ao vivo • Sucos Naturais, Maracujá, cupuaçu, caja R$ 3,00 copo 10,00 litro • 🚀 Entrega rápida em toda Novo Remanso • Avenida Afonso Pacheco próximo ao campo • Esperamos por você! ";
+  let avisos = "🎄 O MERCADINHO ARA DESEJA A TODOS OS CLIENTES E AMIGOS UM FELIZ NATAL, CHEIO DE PAZ, AMOR E ALEGRIA!  🎁 ATENÇÃO, CLIENTES! NOSSO GRANDE SORTEIO SERÁ REALIZADO NO DIA 24 DE DEZEMBRO. FIQUE ATENTO E BOA SORTE! 🛒 NO MERCADINHO ARA VOCÊ ENCONTRA QUALIDADE, ECONOMIA E VARIEDADE. VENHA FAZER SUAS COMPRAS COM A GENTE! ❤️ NOSSA GRATIDÃO PELA SUA PREFERÊNCIA! OBRIGADO POR FAZER PARTE DA FAMÍLIA MERCADINHO ARA. BOAS FESTAS! ";
 
   document.getElementById("noticias").innerText = avisos;
 
@@ -76,5 +76,5 @@ function carregarNoticias(){
 }
 
 carregarNoticias();
-setInterval(carregarNoticias,12000);
+setInterval(carregarNoticias,15000);
 

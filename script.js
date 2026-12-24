@@ -26,7 +26,7 @@ async function carregarClima(){
   }
 }
 carregarClima();
-setInterval(carregarClima,600000);
+setInterval(carregarClima,60000);
 
 
 // SLIDES AUTOMÁTICOS
@@ -34,10 +34,10 @@ let slides = document.querySelectorAll('.slide');
 let index = 0;
 
 let tempos = [
-  5000,
-  5000,
-  5000,
-  5000,
+  7000,
+  7000,
+  7000,
+  7000,
   8000,
   6000
 ];
